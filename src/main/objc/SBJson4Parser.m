@@ -119,7 +119,11 @@ typedef enum {
         if (initialProcessBlock)
             path = [[NSMutableArray alloc] initWithCapacity:32];
         processBlock = initialProcessBlock;
-        errorHandler = eh ? eh : ^(NSError*err) { NSLog(@"%@", err); };
+        errorHandler = eh ? eh : ^(NSError*err) {
+#ifdef DEBUG
+            NSLog(@"SBJson4Parser: %@", err);
+#endif
+        };
 		currentType = SBJson4ChunkNone;
         _maxDepth = maxDepth;
 	}
