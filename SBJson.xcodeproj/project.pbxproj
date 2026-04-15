@@ -68,6 +68,8 @@
 		F8D04C40AB8E50C09F7534AE /* SBJson4StreamTokeniser.m in Sources */ = {isa = PBXBuildFile; fileRef = F8D04518FD72EFA646581EAB /* SBJson4StreamTokeniser.m */; };
 		F8D04F5F7E70FC5FAFCB6856 /* JsonStreamTokeniserTest.m in Sources */ = {isa = PBXBuildFile; fileRef = F8D04F629C26EB98D2031F46 /* JsonStreamTokeniserTest.m */; };
 		F8D04FA987CD1C73A4CF0A71 /* kuhn in Resources */ = {isa = PBXBuildFile; fileRef = F8D04F2055A30B07D7E8AEAF /* kuhn */; };
+		DA00000210000000DE000002 /* DataReadingReplacementTest.m in Sources */ = {isa = PBXBuildFile; fileRef = DA00000110000000DE000001 /* DataReadingReplacementTest.m */; };
+		DA00000310000000DE000003 /* DataReadingReplacementTest.m in Sources */ = {isa = PBXBuildFile; fileRef = DA00000110000000DE000001 /* DataReadingReplacementTest.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -128,6 +130,7 @@
 		F8D04A94F7A4284E41E96B8F /* MainSuite.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainSuite.m; sourceTree = "<group>"; };
 		F8D04F2055A30B07D7E8AEAF /* kuhn */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = folder; path = kuhn; sourceTree = "<group>"; };
 		F8D04F629C26EB98D2031F46 /* JsonStreamTokeniserTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JsonStreamTokeniserTest.m; sourceTree = "<group>"; };
+		DA00000110000000DE000001 /* DataReadingReplacementTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DataReadingReplacementTest.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -299,6 +302,7 @@
 				BC8852301391D6DD00370E55 /* ProxyTest.m */,
 				F8D04A94F7A4284E41E96B8F /* MainSuite.m */,
 				F8D04F629C26EB98D2031F46 /* JsonStreamTokeniserTest.m */,
+				DA00000110000000DE000001 /* DataReadingReplacementTest.m */,
 			);
 			path = objc;
 			sourceTree = "<group>";
@@ -516,6 +520,7 @@
 				BC8853911391D6DE00370E55 /* StreamSuite.m in Sources */,
 				F8D04BAE63C501747C6B5303 /* MainSuite.m in Sources */,
 				F8D04F5F7E70FC5FAFCB6856 /* JsonStreamTokeniserTest.m in Sources */,
+				DA00000210000000DE000002 /* DataReadingReplacementTest.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -543,6 +548,7 @@
 				BC417FFB13A1008F00C8BC49 /* StreamSuite.m in Sources */,
 				F8D0486A2C9EF8BAACFBD35D /* MainSuite.m in Sources */,
 				F8D048869423310097A4889E /* JsonStreamTokeniserTest.m in Sources */,
+				DA00000310000000DE000003 /* DataReadingReplacementTest.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
