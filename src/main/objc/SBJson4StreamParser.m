@@ -34,6 +34,8 @@
 #error "This source file must be compiled with ARC enabled!"
 #endif
 
+#import <errno.h>
+
 #import "SBJson4StreamParser.h"
 #import "SBJson4StreamTokeniser.h"
 #import "SBJson4StreamParserState.h"
@@ -208,10 +210,22 @@
                         case sbjson4_token_integer: {
                             const int UNSIGNED_LONG_LONG_MAX_DIGITS = 20;
                             if (token_len <= UNSIGNED_LONG_LONG_MAX_DIGITS) {
-                                if (*token == '-')
-                                    [_delegate parserFoundNumber:@(strtoll(token, NULL, 10))];
-                                else
-                                    [_delegate parserFoundNumber:@(strtoull(token, NULL, 10))];
+                                errno = 0;
+                                if (*token == '-') {
+                                    long long val = strtoll(token, NULL, 10);
+                                    if (errno == ERANGE) {
+                                        [_delegate parserFoundNumber:@(strtod(token, NULL))];
+                                    } else {
+                                        [_delegate parserFoundNumber:@(val)];
+                                    }
+                                } else {
+                                    unsigned long long val = strtoull(token, NULL, 10);
+                                    if (errno == ERANGE) {
+                                        [_delegate parserFoundNumber:@(strtod(token, NULL))];
+                                    } else {
+                                        [_delegate parserFoundNumber:@(val)];
+                                    }
+                                }
                                 
                                 [_state parser:self shouldTransitionTo:tok];
                                 break;
@@ -264,7 +278,10 @@
             case '0' ... '9': ch += c - '0'; break;
             case 'a' ... 'f': ch += 10 + c - 'a'; break;
             case 'A' ... 'F': ch += 10 + c - 'A'; break;
-            default: @throw @"FUT FUT FUT";
+            default:
+                [NSException raise:NSInternalInconsistencyException
+                            format:@"Unexpected hex character '%c' in decodeHexQuad:", quad[i]];
+                return 0;
         }
     }
     return ch;
@@ -297,7 +314,10 @@
                         }
                         break;
                     }
-                    default: @throw @"FUT FUT FUT";
+                    default:
+                        [NSException raise:NSInternalInconsistencyException
+                                    format:@"Unexpected escape character '%c' in decodeStringToken:", bytes[i]];
+                        break;
                 }
                 break;
             }
